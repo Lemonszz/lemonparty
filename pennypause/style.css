@@ -1,0 +1,58 @@
+:root {
+	color-scheme: dark;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	background: #17171a;
+	color: #efeff1;
+	--accent: #c4b5ed;
+	--muted: #a5a5ad;
+	--panel: #202024;
+	--border: #37373e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
+main { width: min(100%, 390px); }
+header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+h1 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -.5px; }
+.brandmark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: #292432; font-weight: 800; font-size: 19px; }
+.pill { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.pill::before { content: ""; width: 7px; height: 7px; background: #777780; border-radius: 50%; }
+.pill.on { color: #b3d5bb; }
+.pill.on::before { background: #83bd91; }
+section { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+h2 { font-size: 21px; font-weight: 600; letter-spacing: -.35px; margin: 0 0 8px; overflow-wrap: anywhere; }
+p { color: var(--muted); line-height: 1.5; font-size: 14px; }
+label { display: block; font-size: 13px; font-weight: 550; margin: 15px 0 7px; }
+input, button { font: inherit; }
+input:not([type=range]) { background: #18181b; border: 1px solid #424249; color: inherit; border-radius: 6px; padding: 10px 12px; width: 100%; min-width: 0; }
+button { background: #2c2c32; border: 1px solid #424249; color: inherit; border-radius: 8px; cursor: pointer; padding: 10px 14px; font-weight: 550; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button:not(:disabled):hover { background: #38383e; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.primary { background: var(--accent); color: #292432; border: 0; width: 100%; margin-top: 16px; }
+.primary:not(:disabled):hover, .controls .play:not(:disabled):hover { background: #d5c9f7; }
+#remote { text-align: center; }
+#player-state { margin: 0 0 22px; font-size: 13px; }
+input[type=range] { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.times { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; margin: 5px 0 18px; }
+.controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 24px; }
+.controls button { width: 58px; height: 58px; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 25px; line-height: 1; padding: 0; }
+.controls small { font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 3px; }
+.controls .play { width: 72px; height: 72px; background: var(--accent); color: #292432; font-size: 30px; border: 0; }
+.seek { display: flex; align-items: center; gap: 8px; text-align: left; }
+.seek label { white-space: nowrap; margin: 0; color: var(--muted); }
+.seek button, .seek input { font-size: 13px; }
+.hint { font-size: 11px; margin: 14px 0 0; }
+kbd { font: inherit; border: 1px solid #494950; border-radius: 4px; padding: 1px 4px; color: #d2d2d8; }
+.key-gap { display: inline-block; width: 8px; }
+.bottom { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.link { background: none; border: 0; font-size: 12px; color: var(--muted); padding: 5px; text-decoration: underline; text-underline-offset: 3px; }
+.link:not(:disabled):hover { color: #fff; background: none; }
+#notice { color: #ffcba8; overflow-wrap: anywhere; margin: 12px 0 0; }
+#notice:empty { display: none; }
+#fingerprint { display: block; color: var(--accent); letter-spacing: 2px; font-size: 21px; word-break: break-all; }
+[hidden] { display: none !important; }
+@media (max-width: 370px) {
+	body { padding: 12px; }
+	section { padding: 18px; }
+	.controls { gap: 12px; }
+}
