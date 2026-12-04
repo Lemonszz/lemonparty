@@ -38,9 +38,17 @@ input[type=range] { width: 100%; margin: 0; accent-color: var(--accent); cursor:
 .controls button { width: 58px; height: 58px; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 25px; line-height: 1; padding: 0; }
 .controls small { font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 3px; }
 .controls .play { width: 72px; height: 72px; background: var(--accent); color: #292432; font-size: 30px; border: 0; }
-.seek { display: flex; align-items: center; gap: 8px; text-align: left; }
-.seek label { white-space: nowrap; margin: 0; color: var(--muted); }
+.row { display: flex; align-items: center; gap: 8px; text-align: left; margin-top: 10px; }
+.seek { margin-top: 0; }
+.row label, .row .label, .seek label { flex: none; width: 70px; white-space: nowrap; margin: 0; color: var(--muted); font-size: 13px; font-weight: 550; }
 .seek button, .seek input { font-size: 13px; }
+select { flex: 1; min-width: 0; font: inherit; font-size: 13px; background: #18181b; border: 1px solid #424249; color: inherit; border-radius: 6px; padding: 9px 8px; cursor: pointer; text-overflow: ellipsis; }
+select:disabled { opacity: .4; cursor: not-allowed; }
+select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.stepper button { width: 34px; height: 34px; padding: 0; font-size: 17px; line-height: 1; border-radius: 7px; }
+.stepper output { min-width: 98px; text-align: center; font-size: 13px; font-weight: 550; font-variant-numeric: tabular-nums; }
+#delay-reset { margin-left: auto; color: var(--accent); }
 .hint { font-size: 11px; margin: 14px 0 0; }
 kbd { font: inherit; border: 1px solid #494950; border-radius: 4px; padding: 1px 4px; color: #d2d2d8; }
 .key-gap { display: inline-block; width: 8px; }
@@ -55,4 +63,6 @@ kbd { font: inherit; border: 1px solid #494950; border-radius: 4px; padding: 1px
 	body { padding: 12px; }
 	section { padding: 18px; }
 	.controls { gap: 12px; }
+	.row label, .row .label { width: 62px; }
+	.stepper output { min-width: 88px; }
 }
