@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Access</title>
+	<link rel="icon" href="data:,">
+	<style>
+		body.entry{margin:0;min-height:100dvh;display:grid;place-items:center;background:white;color:#222;font:16px system-ui,sans-serif}
+		.entry form{position:relative;width:min(14rem,75vw)}
+		.entry input{box-sizing:border-box;width:100%;font:inherit;color:inherit;background:transparent;text-align:center;border:0;border-bottom:1px solid #bbb;padding:.7rem 0;border-radius:0;outline:none}
+		.entry input:focus{border-color:#555}
+		.entry input::placeholder{color:#666;opacity:1}
+		.entry #err{position:absolute;top:100%;width:100%;text-align:center;font-size:.875rem;color:#555}
+	</style>
+</head>
+<body class="entry">
+	<form id="access" method="post" hidden>
+		<input id="code" type="password" placeholder="Access code" aria-label="Access code" autocomplete="off" enterkeyhint="go" required>
+		<p id="err" role="alert"></p>
+	</form>
+	<script type="module">
+		const form=document.querySelector('#access'),code=document.querySelector('#code'),error=document.querySelector('#err')
+		// On lemons.party the API is the Worker on workers.dev (see app.js); it returns a bearer token kept here.
+		const api=location.origin==='https://lemons.party'?'https://our-glasshouse.lemonscrap.workers.dev/garden/api/':'./api/',SESSION='garden.session'
+		const session=()=>{try{return localStorage.getItem(SESSION)||''}catch{return ''}}
+		const check=()=>fetch(api+'check',{cache:'no-store',headers:session()?{Authorization:'Bearer '+session()}:{}})
+		function show(message=''){
+			form.hidden=false
+			error.textContent=message
+			code.disabled=false
+			code.value=''
+			code.focus()
+		}
+		async function open(){
+			code.value=''
+			form.hidden=true
+			try{
+				await import('./app.js?v=8fc5f7e21c')
+			}catch{
+				document.title='Access'
+				document.body.className='entry'
+				document.body.replaceChildren(form)
+				show('Unable to open. Please reload.')
+			}
+		}
+		form.onsubmit=async event=>{
+			event.preventDefault()
+			if(code.disabled)return
+			code.disabled=true
+			error.textContent=''
+			try{
+				const r=await fetch(api+'login',{method:'POST',body:code.value})
+				if(!r.ok)return show(r.status===401?'Incorrect code.':r.status===429?'Try again in a minute.':'Unable to connect. Try again.')
+				const {next,token}=await r.json()
+				if(next&&new URL(next,location.href).origin===location.origin)return location.replace(next)
+				if(token)localStorage.setItem(SESSION,token)
+				if(!(await check()).ok)return show('Unable to sign in. Try again.')
+				await open()
+			}catch{show('Unable to connect. Try again.')}
+		}
+		try{
+			const r=await check()
+			if(r.ok)await open()
+			else{
+				if(r.status===401)try{localStorage.removeItem(SESSION)}catch{}
+				show(r.status===401?'':'Unable to connect. Try again.')
+			}
+		}catch{show('Unable to connect. Try again.')}
+	</script>
+</body>
+</html>
