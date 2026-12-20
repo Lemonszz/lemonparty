@@ -4354,8 +4354,21 @@ body:has(#pieceTools:not([hidden])) #surfaceTools{top:208px}
 			return smoothstep(.06,.98,r)*(.5*(1.-smoothstep(.026,.064,d))+.48*(1.-smoothstep(.01,.045,length(q-vec2(.018,.021)))));
 		}
 		void main(){
-			vec3 n=abs(normalize(wn));
-			vec2 uv=n.y>.6?wp.xz:(n.z>n.x?wp.xy:wp.zy);
+			// Lay the beads out along each pane's own slope: uv.y runs uphill, so
+			// sliding beads run downhill on walls and on every roof pane alike.
+			// The glass meshes carry averaged corner normals, so take the flat face
+			// direction from the surface itself. Gentler slopes slide more slowly;
+			// flat glass keeps its beads still.
+			vec3 nn=normalize(cross(dFdx(wp),dFdy(wp)));
+			if(dot(nn,wn)<0.)nn=-nn;
+			vec3 down=vec3(0.,-1.,0.)+nn*nn.y;
+			float slope=length(down),flow=0.;
+			vec2 uv=wp.xz;
+			if(slope>.08){
+				down/=slope;
+				uv=vec2(dot(wp,normalize(cross(nn,down))),-dot(wp,down));
+				flow=.35+.65*slope;
+			}
 			float rim=pow(1.-abs(dot(normalize(cameraPosition-wp),normalize(wn))),3.);
 			vec3 view=normalize(cameraPosition-wp);
 			float glint=dot(reflect(-view,normalize(wn)),normalize(vec3(.45,.58,-.9)));
@@ -4363,7 +4376,7 @@ body:has(#pieceTools:not([hidden])) #surfaceTools{top:208px}
 			float haze=uDew*(1.-smoothstep(.7,1.6,wp.y+.046*sin(uv.x*19.)))*.23;
 			float a=.055+.17*rim+sheen+haze;
 			if(uDew>.0)a+=haze*beads(uv,12.,0.);
-			if(uRain>.0)a+=.55*beads(uv,6.,uTime)+.29*beads(uv,15.,0.);
+			if(uRain>.0)a+=.55*beads(uv,6.,uTime*flow)+.29*beads(uv,15.,0.);
 			gl_FragColor=vec4(mix(vec3(.42,.63,.86),vec3(.78,.93,1.),uDay),a);
 		}`});m.forceSinglePass=!0;let p=new Tt(new ui(4.4,4.6,5,48,1,!0),new Mn({uniforms:c,transparent:!0,depthWrite:!1,side:kt,vertexShader:"varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",fragmentShader:`varying vec3 p;uniform float uTime,uDay;
 		void main(){float h=sin(2.*p.x+.16*uTime)+sin(2.6*p.z+.23*uTime);
